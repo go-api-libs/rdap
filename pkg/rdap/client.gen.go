@@ -153,7 +153,7 @@ func (c *Client) GetDomain(ctx context.Context, name string) (*Domain, error) {
 			return nil, c.failed(ia, api.NewErrUnknownContentType(rsp))
 		}
 	case http.StatusTooManyRequests:
-		// Too Many Requests
+		// rdap.org was asked too often from one address. It says no more than `error code: 1015`, as plain text, and not when to ask again.
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "text/plain":
 			out, err := io.ReadAll(rsp.Body)

@@ -8,10 +8,16 @@ import (
 	"io/fs"
 	"os"
 	"testing"
+	"time"
 )
 
 // recordings is the file the calls are recorded to, from this package's directory.
 const recordings = "../../api/interactions.json"
+
+// pause is how long the test waits between lookups. rdap.org answers 429 to
+// an address that asks too often: it did so on the fifth lookup of a run that
+// did not wait.
+const pause = 2 * time.Second
 
 // record has TestRecord ask the registries: make record sets it. RDAP takes
 // no key, so nothing else keeps an ordinary test run off the network.
@@ -37,6 +43,9 @@ func TestRecord(t *testing.T) {
 	// its own. None names a person.
 	for _, name := range []string{"example.com", "google.com", "get.dev"} {
 		d, err := c.GetDomain(t.Context(), name)
+
+		time.Sleep(pause)
+
 		if err != nil {
 			t.Errorf("%s: %v", name, err)
 
@@ -68,6 +77,8 @@ func TestRecord(t *testing.T) {
 	if _, err := plain.GetDomain(t.Context(), "a-name-nobody-holds-zzqx-314159.com"); !IsNotFound(err) || IsNoService(err) {
 		t.Errorf("a name nobody holds: %v", err)
 	}
+
+	time.Sleep(pause)
 
 	// An ending without an RDAP service: rdap.org answers 404 itself, saying why.
 	if _, err := c.GetDomain(t.Context(), "denic.de"); !IsNoService(err) {

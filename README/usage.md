@@ -44,6 +44,11 @@ uses the library needs to reach rdap.org and each registry it is sent to.
 - **A name nobody holds.** The registry answers 404. Verisign sends no body
   with it, so the error holds no reason; `IsNotFound` is true all the same,
   and `IsNoService` is not.
+- **Asked too often.** rdap.org answers 429 to an address that asks too
+  often, with `error code: 1015` as plain text and no word on when to ask
+  again. It did so on the fifth lookup within seconds. Code that looks up many
+  domains waits a few seconds between them, and asks again later for one that
+  was refused.
 - **Capitals.** Verisign writes names in capitals (`EXAMPLE.COM`).
   `NameserverNames` lowers them; `Domain.LdhName` is as sent.
 - **Thin and thick.** A registry tells its own record. For `.com` that is the

@@ -19,6 +19,10 @@ answers 404 with the content type of a body and no body, and the generated
 replay test expects the typed error of every recorded 404. `TestNobodyHolds`
 keeps that answer, from a server of its own.
 
+rdap.org answers 429 to an address that asks too often, so the test waits
+between lookups. The 429 in `api/openapi.json` was recorded by a run that did
+not wait and is kept, described by hand; no run records it on purpose.
+
 Nothing is masked by hand, and nothing recorded belongs to an account. The
 names are chosen so that no answer names a person: many registrars give a
 named contact for abuse, as MarkMonitor does at Google's registry, which is

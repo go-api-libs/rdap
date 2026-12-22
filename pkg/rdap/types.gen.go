@@ -99,7 +99,7 @@ type Event struct {
 // Events defines a model
 type Events []Event
 
-// GetDomainTooManyRequests defines a model
+// What rdap.org says to an address that asks too often, such as `error code: 1015`.
 type GetDomainTooManyRequests string
 
 // A link to more about what holds it.

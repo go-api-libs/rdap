@@ -233,6 +233,7 @@
         }
       },
       "GetDomainTooManyRequests": {
+        "description": "What rdap.org says to an address that asks too often, such as `error code: 1015`.",
         "type": "string"
       },
       "Link": {
@@ -462,7 +463,7 @@
         }
       },
       "GetDomainTooManyRequests": {
-        "description": "Too Many Requests",
+        "description": "rdap.org was asked too often from one address. It says no more than `error code: 1015`, as plain text, and not when to ask again.",
         "content": {
           "text/plain": {
             "schema": {
