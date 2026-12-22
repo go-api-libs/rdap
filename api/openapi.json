@@ -1,0 +1,12 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RDAP",
+    "description": "Looks a domain up in its registry over RDAP, through rdap.org: when it expires, who it is registered with, and its nameservers.",
+    "version": "0.0.1"
+  },
+  "externalDocs": {
+    "description": "API documentation",
+    "url": "https://about.rdap.org/"
+  }
+}

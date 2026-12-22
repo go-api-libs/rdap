@@ -1,0 +1,27 @@
+{
+	"description": "Go library for the RDAP. Looks a domain up in its registry over RDAP, through rdap.org: when it expires, who it is registered with, and its nameservers.",
+	"topics": [
+		"api",
+		"api-client",
+		"api-library",
+		"go",
+		"golang",
+		"integration",
+		"openapi",
+		"openapi3",
+		"rdap",
+		"rdap-api"
+	],
+	"coverage": 0,
+	"devtoolVersion": "v0.0.0-20261222185344-17759171209c",
+	"kind": "apilib",
+	"private": true,
+	"tools": {
+		"golangci-lint": "v2.16.0",
+		"govulncheck": "v1.11.0",
+		"pkgsite": "v0.8.0"
+	},
+	"apilib": {
+		"debug": true
+	}
+}

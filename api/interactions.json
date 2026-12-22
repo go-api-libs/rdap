@@ -1,0 +1,8 @@
+[
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://rdap.org/domain/example.com"
+		}
+	}
+]
