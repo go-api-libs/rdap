@@ -65,12 +65,12 @@ func TestRecord(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if _, err := plain.GetDomain(t.Context(), "a-name-nobody-holds-zzqx-314159.com"); !IsNotFound(err) {
+	if _, err := plain.GetDomain(t.Context(), "a-name-nobody-holds-zzqx-314159.com"); !IsNotFound(err) || IsNoService(err) {
 		t.Errorf("a name nobody holds: %v", err)
 	}
 
 	// An ending without an RDAP service: rdap.org answers 404 itself, saying why.
-	if _, err := c.GetDomain(t.Context(), "denic.de"); !IsNotFound(err) {
+	if _, err := c.GetDomain(t.Context(), "denic.de"); !IsNoService(err) {
 		t.Errorf("an ending without a service: %v", err)
 	}
 }

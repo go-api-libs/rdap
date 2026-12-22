@@ -28,6 +28,9 @@
           },
           "404": {
             "$ref": "#/components/responses/GetDomainNotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/GetDomainTooManyRequests"
           }
         }
       }
@@ -228,6 +231,9 @@
         "items": {
           "$ref": "#/components/schemas/Event"
         }
+      },
+      "GetDomainTooManyRequests": {
+        "type": "string"
       },
       "Link": {
         "description": "A link to more about what holds it.",
@@ -451,6 +457,16 @@
           "application/rdap+json": {
             "schema": {
               "$ref": "#/components/schemas/Domain"
+            }
+          }
+        }
+      },
+      "GetDomainTooManyRequests": {
+        "description": "Too Many Requests",
+        "content": {
+          "text/plain": {
+            "schema": {
+              "$ref": "#/components/schemas/GetDomainTooManyRequests"
             }
           }
         }

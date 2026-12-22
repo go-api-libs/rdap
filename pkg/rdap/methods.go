@@ -17,12 +17,25 @@ const (
 	propertyName     = "fn"
 )
 
+// noService is how rdap.org's reason begins where it knows no registry to
+// send a lookup to, as recorded for denic.de.
+const noService = "No RDAP service"
+
 // IsNotFound reports whether err is the registry's 404: nobody holds the
 // domain, or its ending has no RDAP service.
 func IsNotFound(err error) bool {
 	var e *api.Error
 
 	return errors.As(err, &e) && e.StatusCode() == http.StatusNotFound
+}
+
+// IsNoService reports whether err is rdap.org's own 404: the domain's ending
+// has no RDAP service, so no registry was asked. A registry's 404, for a
+// domain nobody holds, is not one.
+func IsNoService(err error) bool {
+	e, ok := errors.AsType[*Error](err)
+
+	return ok && IsNotFound(err) && strings.HasPrefix(e.Title, noService)
 }
 
 // Expires returns when the domain's registration runs out, and whether the

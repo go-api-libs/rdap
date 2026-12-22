@@ -10,6 +10,7 @@ import (
 	"encoding/json/v2"
 	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"net/url"
 	"strings"
@@ -148,6 +149,19 @@ func (c *Client) GetDomain(ctx context.Context, name string) (*Domain, error) {
 			}
 
 			return nil, api.NewErrCustom(rsp, &out)
+		default:
+			return nil, c.failed(ia, api.NewErrUnknownContentType(rsp))
+		}
+	case http.StatusTooManyRequests:
+		// Too Many Requests
+		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
+		case "text/plain":
+			out, err := io.ReadAll(rsp.Body)
+			if err != nil {
+				return nil, api.WrapDecodingError(rsp, err)
+			}
+
+			return nil, api.NewErrBody(rsp, out)
 		default:
 			return nil, c.failed(ia, api.NewErrUnknownContentType(rsp))
 		}

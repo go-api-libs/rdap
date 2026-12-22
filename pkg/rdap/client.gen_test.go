@@ -278,7 +278,7 @@ func TestClient_Interactions(t *testing.T) {
 
 	if _, err := c.GetDomain(ctx, "denic.de"); err == nil {
 		t.Fatal("GetDomain: expected error")
-	} else if _, ok := errors.AsType[*Error](err); !ok {
-		t.Fatalf("GetDomain: got: %T, want: *Error", err)
+	} else if _, ok := errors.AsType[*api.ErrorBody](err); !ok {
+		t.Fatalf("GetDomain: got: %T, want: *api.ErrorBody", err)
 	}
 }

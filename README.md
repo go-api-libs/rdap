@@ -19,8 +19,10 @@ if err != nil {
 
 d, err := c.GetDomain(ctx, "example.com")
 switch {
+case rdap.IsNoService(err):
+	// the domain's ending has no RDAP service: no registry was asked
 case rdap.IsNotFound(err):
-	// nobody holds the domain, or its ending has no RDAP service
+	// the registry answered: nobody holds the domain
 case err != nil:
 	return err
 }
@@ -44,9 +46,11 @@ uses the library needs to reach rdap.org and each registry it is sent to.
 ## What registries do differently
 
 - **No RDAP service.** Some endings have none, `.de` among them: rdap.org
-  answers 404 itself, with the reason. `IsNotFound` is true.
+  answers 404 itself, with the reason. `IsNoService` is true, and `IsNotFound`
+  with it.
 - **A name nobody holds.** The registry answers 404. Verisign sends no body
-  with it, so the error holds no reason; `IsNotFound` is true all the same.
+  with it, so the error holds no reason; `IsNotFound` is true all the same,
+  and `IsNoService` is not.
 - **Capitals.** Verisign writes names in capitals (`EXAMPLE.COM`).
   `NameserverNames` lowers them; `Domain.LdhName` is as sent.
 - **Thin and thick.** A registry tells its own record. For `.com` that is the

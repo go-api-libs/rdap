@@ -87,6 +87,28 @@ func TestIsNotFound(t *testing.T) {
 	}
 }
 
+func TestIsNoService(t *testing.T) {
+	answered := func(status int, reason string) error {
+		return api.NewErrCustom(&http.Response{StatusCode: status, Request: &http.Request{}}, &Error{Title: reason})
+	}
+
+	if !IsNoService(answered(http.StatusNotFound, "No RDAP service is available for this resource")) {
+		t.Error("rdap.org's own 404 says there is no service")
+	}
+
+	if IsNoService(answered(http.StatusNotFound, "Object not found")) {
+		t.Error("a registry's 404 is not rdap.org's")
+	}
+
+	if IsNoService(answered(http.StatusBadRequest, "No RDAP service is available for this resource")) {
+		t.Error("a 400 is not a 404")
+	}
+
+	if IsNoService(api.NewErrStatusCode(&http.Response{StatusCode: http.StatusNotFound, Request: &http.Request{}})) {
+		t.Error("a 404 with no reason is not rdap.org's")
+	}
+}
+
 func TestError(t *testing.T) {
 	if got := (&Error{Title: "No RDAP service is available for this resource"}).Error(); got != "rdap: No RDAP service is available for this resource" {
 		t.Error(got)
@@ -118,7 +140,12 @@ func TestNobodyHolds(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if _, err := c.GetDomain(t.Context(), "nobody-holds-this.com"); !IsNotFound(err) {
+	_, err = c.GetDomain(t.Context(), "nobody-holds-this.com")
+	if !IsNotFound(err) {
 		t.Errorf("GetDomain() = %v, want the registry's 404", err)
+	}
+
+	if IsNoService(err) {
+		t.Error("a registry's 404 is not rdap.org's")
 	}
 }

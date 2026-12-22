@@ -99,6 +99,9 @@ type Event struct {
 // Events defines a model
 type Events []Event
 
+// GetDomainTooManyRequests defines a model
+type GetDomainTooManyRequests string
+
 // A link to more about what holds it.
 type Link struct {
 	// The address linked to.

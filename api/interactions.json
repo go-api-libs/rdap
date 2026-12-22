@@ -115,7 +115,7 @@
 					},
 					{
 						"eventAction": "last update of RDAP database",
-						"eventDate": "2026-12-22T23:22:09Z"
+						"eventDate": "2026-12-22T23:25:09Z"
 					}
 				],
 				"secureDNS": {
@@ -324,7 +324,7 @@
 					},
 					{
 						"eventAction": "last update of RDAP database",
-						"eventDate": "2026-12-22T23:22:09Z"
+						"eventDate": "2026-12-22T23:25:09Z"
 					}
 				],
 				"secureDNS": {
@@ -531,7 +531,7 @@
 					},
 					{
 						"eventAction": "last update of RDAP database",
-						"eventDate": "2026-12-22T23:22:31.843Z"
+						"eventDate": "2026-12-22T23:25:19.145Z"
 					},
 					{
 						"eventAction": "last changed",
@@ -721,18 +721,11 @@
 			}
 		},
 		"response": {
-			"statusCode": 404,
+			"statusCode": 429,
 			"header": {
-				"Content-Type": "application/rdap+json"
+				"Content-Type": "text/plain; charset=UTF-8"
 			},
-			"body": {
-				"rdapConformance": [
-					"rdap_level_0"
-				],
-				"lang": "en",
-				"errorCode": 404,
-				"title": "No RDAP service is available for this resource"
-			}
+			"body": "error code: 1015\n"
 		}
 	}
 ]
