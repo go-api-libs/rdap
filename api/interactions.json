@@ -2,7 +2,737 @@
 	{
 		"request": {
 			"method": "GET",
-			"url": "https://rdap.org/domain/example.com"
+			"url": "https://rdap.org/domain/example.com",
+			"header": {
+				"User-Agent": "RDAP"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "application/rdap+json"
+			},
+			"body": {
+				"objectClassName": "domain",
+				"handle": "2336799_DOMAIN_COM-VRSN",
+				"ldhName": "EXAMPLE.COM",
+				"links": [
+					{
+						"value": "https://rdap.verisign.com/com/v1/domain/example.com",
+						"rel": "self",
+						"href": "https://rdap.verisign.com/com/v1/domain/example.com",
+						"type": "application/rdap+json"
+					}
+				],
+				"status": [
+					"client delete prohibited",
+					"client transfer prohibited",
+					"client update prohibited"
+				],
+				"entities": [
+					{
+						"objectClassName": "entity",
+						"handle": "376",
+						"roles": [
+							"registrar"
+						],
+						"publicIds": [
+							{
+								"type": "IANA Registrar ID",
+								"identifier": "376"
+							}
+						],
+						"vcardArray": [
+							"vcard",
+							[
+								[
+									"version",
+									{},
+									"text",
+									"4.0"
+								],
+								[
+									"fn",
+									{},
+									"text",
+									"RESERVED-Internet Assigned Numbers Authority"
+								]
+							]
+						],
+						"entities": [
+							{
+								"objectClassName": "entity",
+								"roles": [
+									"abuse"
+								],
+								"vcardArray": [
+									"vcard",
+									[
+										[
+											"version",
+											{},
+											"text",
+											"4.0"
+										],
+										[
+											"fn",
+											{},
+											"text",
+											""
+										],
+										[
+											"tel",
+											{
+												"type": "voice"
+											},
+											"uri",
+											""
+										],
+										[
+											"email",
+											{},
+											"text",
+											""
+										]
+									]
+								]
+							}
+						]
+					}
+				],
+				"events": [
+					{
+						"eventAction": "registration",
+						"eventDate": "1995-08-14T04:00:00Z"
+					},
+					{
+						"eventAction": "expiration",
+						"eventDate": "2027-08-13T04:00:00Z"
+					},
+					{
+						"eventAction": "last changed",
+						"eventDate": "2026-08-14T08:01:43Z"
+					},
+					{
+						"eventAction": "last update of RDAP database",
+						"eventDate": "2026-12-22T23:22:09Z"
+					}
+				],
+				"secureDNS": {
+					"delegationSigned": true,
+					"dsData": [
+						{
+							"keyTag": 2371,
+							"algorithm": 13,
+							"digestType": 2,
+							"digest": "C988EC423E3880EB8DD8A46FE06CA230EE23F35B578D64E78B29C3E1C83D245A"
+						}
+					]
+				},
+				"nameservers": [
+					{
+						"objectClassName": "nameserver",
+						"ldhName": "ELLIOTT.NS.CLOUDFLARE.COM"
+					},
+					{
+						"objectClassName": "nameserver",
+						"ldhName": "HERA.NS.CLOUDFLARE.COM"
+					}
+				],
+				"rdapConformance": [
+					"rdap_level_0",
+					"icann_rdap_technical_implementation_guide_1",
+					"icann_rdap_response_profile_1"
+				],
+				"notices": [
+					{
+						"title": "Terms of Service",
+						"description": [
+							"Service subject to Terms of Use."
+						],
+						"links": [
+							{
+								"href": "https://www.verisign.com/domain-names/registration-data-access-protocol/terms-service/index.xhtml",
+								"type": "text/html",
+								"value": "https://rdap.verisign.com/com/v1/domain/example.com",
+								"rel": "terms-of-service"
+							}
+						]
+					},
+					{
+						"title": "Status Codes",
+						"description": [
+							"For more information on domain status codes, please visit https://icann.org/epp"
+						],
+						"links": [
+							{
+								"href": "https://icann.org/epp",
+								"type": "text/html",
+								"value": "https://rdap.verisign.com/com/v1/domain/example.com",
+								"rel": "glossary"
+							}
+						]
+					},
+					{
+						"title": "RDDS Inaccuracy Complaint Form",
+						"description": [
+							"URL of the ICANN RDDS Inaccuracy Complaint Form: https://icann.org/wicf"
+						],
+						"links": [
+							{
+								"href": "https://icann.org/wicf",
+								"type": "text/html",
+								"value": "https://rdap.verisign.com/com/v1/domain/example.com",
+								"rel": "help"
+							}
+						]
+					}
+				]
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://rdap.org/domain/google.com",
+			"header": {
+				"User-Agent": "RDAP"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "application/rdap+json"
+			},
+			"body": {
+				"objectClassName": "domain",
+				"handle": "2138514_DOMAIN_COM-VRSN",
+				"ldhName": "GOOGLE.COM",
+				"links": [
+					{
+						"value": "https://rdap.verisign.com/com/v1/domain/google.com",
+						"rel": "self",
+						"href": "https://rdap.verisign.com/com/v1/domain/google.com",
+						"type": "application/rdap+json"
+					},
+					{
+						"value": "https://rdap.verisign.com/com/v1/domain/google.com",
+						"rel": "related",
+						"href": "https://rdap.markmonitor.com/rdap/domain/GOOGLE.COM",
+						"type": "application/rdap+json"
+					}
+				],
+				"status": [
+					"client delete prohibited",
+					"client transfer prohibited",
+					"client update prohibited",
+					"server delete prohibited",
+					"server transfer prohibited",
+					"server update prohibited"
+				],
+				"entities": [
+					{
+						"objectClassName": "entity",
+						"handle": "292",
+						"roles": [
+							"registrar"
+						],
+						"links": [
+							{
+								"href": "http://www.markmonitor.com",
+								"type": "text/html",
+								"value": "https://rdap.markmonitor.com/rdap/",
+								"rel": "about"
+							}
+						],
+						"publicIds": [
+							{
+								"type": "IANA Registrar ID",
+								"identifier": "292"
+							}
+						],
+						"vcardArray": [
+							"vcard",
+							[
+								[
+									"version",
+									{},
+									"text",
+									"4.0"
+								],
+								[
+									"fn",
+									{},
+									"text",
+									"MarkMonitor Inc."
+								]
+							]
+						],
+						"entities": [
+							{
+								"objectClassName": "entity",
+								"roles": [
+									"abuse"
+								],
+								"vcardArray": [
+									"vcard",
+									[
+										[
+											"version",
+											{},
+											"text",
+											"4.0"
+										],
+										[
+											"fn",
+											{},
+											"text",
+											""
+										],
+										[
+											"tel",
+											{
+												"type": "voice"
+											},
+											"uri",
+											"tel:+1.2086851750"
+										],
+										[
+											"email",
+											{},
+											"text",
+											"john.doe@example.com"
+										]
+									]
+								]
+							}
+						]
+					}
+				],
+				"events": [
+					{
+						"eventAction": "registration",
+						"eventDate": "1997-09-15T04:00:00Z"
+					},
+					{
+						"eventAction": "expiration",
+						"eventDate": "2028-09-14T04:00:00Z"
+					},
+					{
+						"eventAction": "last changed",
+						"eventDate": "2019-09-09T15:39:04Z"
+					},
+					{
+						"eventAction": "last update of RDAP database",
+						"eventDate": "2026-12-22T23:22:09Z"
+					}
+				],
+				"secureDNS": {
+					"delegationSigned": false
+				},
+				"nameservers": [
+					{
+						"objectClassName": "nameserver",
+						"ldhName": "NS1.GOOGLE.COM"
+					},
+					{
+						"objectClassName": "nameserver",
+						"ldhName": "NS2.GOOGLE.COM"
+					},
+					{
+						"objectClassName": "nameserver",
+						"ldhName": "NS3.GOOGLE.COM"
+					},
+					{
+						"objectClassName": "nameserver",
+						"ldhName": "NS4.GOOGLE.COM"
+					}
+				],
+				"rdapConformance": [
+					"rdap_level_0",
+					"icann_rdap_technical_implementation_guide_1",
+					"icann_rdap_response_profile_1"
+				],
+				"notices": [
+					{
+						"title": "Terms of Service",
+						"description": [
+							"Service subject to Terms of Use."
+						],
+						"links": [
+							{
+								"href": "https://www.verisign.com/domain-names/registration-data-access-protocol/terms-service/index.xhtml",
+								"type": "text/html",
+								"value": "https://rdap.verisign.com/com/v1/domain/google.com",
+								"rel": "terms-of-service"
+							}
+						]
+					},
+					{
+						"title": "Status Codes",
+						"description": [
+							"For more information on domain status codes, please visit https://icann.org/epp"
+						],
+						"links": [
+							{
+								"href": "https://icann.org/epp",
+								"type": "text/html",
+								"value": "https://rdap.verisign.com/com/v1/domain/google.com",
+								"rel": "glossary"
+							}
+						]
+					},
+					{
+						"title": "RDDS Inaccuracy Complaint Form",
+						"description": [
+							"URL of the ICANN RDDS Inaccuracy Complaint Form: https://icann.org/wicf"
+						],
+						"links": [
+							{
+								"href": "https://icann.org/wicf",
+								"type": "text/html",
+								"value": "https://rdap.verisign.com/com/v1/domain/google.com",
+								"rel": "help"
+							}
+						]
+					}
+				]
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://rdap.org/domain/get.dev",
+			"header": {
+				"User-Agent": "RDAP"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "application/rdap+json; charset=utf-8"
+			},
+			"body": {
+				"rdapConformance": [
+					"rdap_level_0",
+					"icann_rdap_response_profile_1",
+					"icann_rdap_technical_implementation_guide_1"
+				],
+				"objectClassName": "domain",
+				"entities": [
+					{
+						"objectClassName": "entity",
+						"entities": [
+							{
+								"objectClassName": "entity",
+								"roles": [
+									"abuse"
+								],
+								"status": [
+									"active"
+								],
+								"vcardArray": [
+									"vcard",
+									[
+										[
+											"version",
+											{},
+											"text",
+											"4.0"
+										],
+										[
+											"fn",
+											{},
+											"text",
+											"CRR Tech"
+										],
+										[
+											"tel",
+											{
+												"type": [
+													"voice"
+												]
+											},
+											"uri",
+											"tel:+1.2125652632"
+										],
+										[
+											"email",
+											{},
+											"text",
+											"john.doe@example.com"
+										]
+									]
+								]
+							}
+						],
+						"handle": "9998",
+						"links": [
+							{
+								"href": "https://pubapi.registry.google/rdap/entity/9998",
+								"rel": "self",
+								"type": "application/rdap+json",
+								"value": "https://pubapi.registry.google/rdap/domain/get.dev"
+							},
+							{
+								"href": "http://www.charlestonroadregistry.com",
+								"rel": "about",
+								"type": "text/html",
+								"value": "https://pubapi.registry.google/rdap/domain/get.dev"
+							}
+						],
+						"publicIds": [
+							{
+								"identifier": "9998",
+								"type": "IANA Registrar ID"
+							}
+						],
+						"remarks": [
+							{
+								"description": [
+									"Summary data only. For complete data, send a specific query for the object."
+								],
+								"title": "Incomplete Data",
+								"type": "object truncated due to unexplainable reasons"
+							}
+						],
+						"roles": [
+							"registrar"
+						],
+						"vcardArray": [
+							"vcard",
+							[
+								[
+									"version",
+									{},
+									"text",
+									"4.0"
+								],
+								[
+									"fn",
+									{},
+									"text",
+									"Charleston Road Registry Billable"
+								]
+							]
+						]
+					}
+				],
+				"events": [
+					{
+						"eventAction": "registration",
+						"eventActor": "CharlestonRoad",
+						"eventDate": "2018-10-10T19:35:58.234Z"
+					},
+					{
+						"eventAction": "expiration",
+						"eventDate": "2027-10-10T19:35:58.234Z"
+					},
+					{
+						"eventAction": "last update of RDAP database",
+						"eventDate": "2026-12-22T23:22:31.843Z"
+					},
+					{
+						"eventAction": "last changed",
+						"eventDate": "2026-11-24T19:35:58.234Z"
+					}
+				],
+				"handle": "2DE7D05D5-DEV",
+				"ldhName": "get.dev",
+				"links": [
+					{
+						"href": "https://pubapi.registry.google/rdap/domain/get.dev",
+						"rel": "self",
+						"type": "application/rdap+json",
+						"value": "https://pubapi.registry.google/rdap/domain/get.dev"
+					}
+				],
+				"nameservers": [
+					{
+						"objectClassName": "nameserver",
+						"handle": "77C811_GOOGLE-GOOGLE",
+						"ldhName": "ns1.zdns.google",
+						"links": [
+							{
+								"href": "https://pubapi.registry.google/rdap/nameserver/ns1.zdns.google",
+								"rel": "self",
+								"type": "application/rdap+json",
+								"value": "https://pubapi.registry.google/rdap/domain/get.dev"
+							}
+						],
+						"remarks": [
+							{
+								"description": [
+									"Summary data only. For complete data, send a specific query for the object."
+								],
+								"title": "Incomplete Data",
+								"type": "object truncated due to unexplainable reasons"
+							}
+						]
+					},
+					{
+						"objectClassName": "nameserver",
+						"handle": "1B2921_GOOGLE-GOOGLE",
+						"ldhName": "ns2.zdns.google",
+						"links": [
+							{
+								"href": "https://pubapi.registry.google/rdap/nameserver/ns2.zdns.google",
+								"rel": "self",
+								"type": "application/rdap+json",
+								"value": "https://pubapi.registry.google/rdap/domain/get.dev"
+							}
+						],
+						"remarks": [
+							{
+								"description": [
+									"Summary data only. For complete data, send a specific query for the object."
+								],
+								"title": "Incomplete Data",
+								"type": "object truncated due to unexplainable reasons"
+							}
+						]
+					},
+					{
+						"objectClassName": "nameserver",
+						"handle": "585931_GOOGLE-GOOGLE",
+						"ldhName": "ns3.zdns.google",
+						"links": [
+							{
+								"href": "https://pubapi.registry.google/rdap/nameserver/ns3.zdns.google",
+								"rel": "self",
+								"type": "application/rdap+json",
+								"value": "https://pubapi.registry.google/rdap/domain/get.dev"
+							}
+						],
+						"remarks": [
+							{
+								"description": [
+									"Summary data only. For complete data, send a specific query for the object."
+								],
+								"title": "Incomplete Data",
+								"type": "object truncated due to unexplainable reasons"
+							}
+						]
+					},
+					{
+						"objectClassName": "nameserver",
+						"handle": "4853A2_GOOGLE-GOOGLE",
+						"ldhName": "ns4.zdns.google",
+						"links": [
+							{
+								"href": "https://pubapi.registry.google/rdap/nameserver/ns4.zdns.google",
+								"rel": "self",
+								"type": "application/rdap+json",
+								"value": "https://pubapi.registry.google/rdap/domain/get.dev"
+							}
+						],
+						"remarks": [
+							{
+								"description": [
+									"Summary data only. For complete data, send a specific query for the object."
+								],
+								"title": "Incomplete Data",
+								"type": "object truncated due to unexplainable reasons"
+							}
+						]
+					}
+				],
+				"secureDNS": {
+					"delegationSigned": false,
+					"zoneSigned": true
+				},
+				"status": [
+					"server delete prohibited",
+					"server transfer prohibited",
+					"server update prohibited"
+				],
+				"notices": [
+					{
+						"description": [
+							"By querying our Domain Database as part of the RDAP pilot program (RDAP Domain Database), you are agreeing to comply with these terms and acknowledging that your information will be used in accordance with Charleston Road Registry's Privacy Policy (https://www.registry.google/about/privacy.html), so please read the terms and Privacy Policy carefully.",
+							"Any information provided is 'as is' without any guarantee of accuracy.",
+							"Please do not misuse the RDAP Domain Database. It is intended solely for query-based access on an experimental basis and should not be used for or relied upon for any other purpose.",
+							"Don't use the RDAP Domain Database to allow, enable, or otherwise support the transmission of mass unsolicited, commercial advertising or solicitations.",
+							"Don't access our RDAP Domain Database through the use of high volume, automated electronic processes that send queries or data to the systems of Charleston Road Registry or any ICANN-accredited registrar.",
+							"You may only use the information contained in the RDAP Domain Database for lawful purposes.",
+							"Do not compile, repackage, disseminate, or otherwise use the information contained in the RDAP Domain Database in its entirety, or in any substantial portion, without our prior written permission.",
+							"We may retain certain details about queries to our RDAP Domain Database for the purposes of detecting and preventing misuse.",
+							"We reserve the right to restrict or deny your access to the RDAP Domain Database if we suspect that you have failed to comply with these terms.",
+							"We reserve the right to modify or discontinue our participation in the RDAP pilot program and suspend or terminate access to the RDAP Domain Database at any time and for any reason in our sole discretion.",
+							"Reminder that underlying Registrant data may be requested via ICANN's RDRS service (https://rdrs.icann.org/).",
+							"We reserve the right to modify this agreement at any time.",
+							""
+						],
+						"links": [
+							{
+								"href": "https://pubapi.registry.google/rdap/help/tos",
+								"rel": "self",
+								"type": "application/rdap+json",
+								"value": "https://pubapi.registry.google/rdap/domain/get.dev"
+							},
+							{
+								"href": "https://www.registry.google/policies/rdap-terms/",
+								"rel": "terms-of-service",
+								"type": "text/html",
+								"value": "https://pubapi.registry.google/rdap/domain/get.dev"
+							}
+						],
+						"title": "RDAP Terms of Service"
+					},
+					{
+						"description": [
+							"For more information on domain status codes, please visit https://icann.org/epp"
+						],
+						"links": [
+							{
+								"href": "https://icann.org/epp",
+								"rel": "glossary",
+								"type": "text/html",
+								"value": "https://pubapi.registry.google/rdap/domain/get.dev"
+							}
+						],
+						"title": "Status Codes"
+					},
+					{
+						"description": [
+							"URL of the ICANN RDDS Inaccuracy Complaint Form: https://icann.org/wicf"
+						],
+						"links": [
+							{
+								"href": "https://icann.org/wicf",
+								"rel": "help",
+								"type": "text/html",
+								"value": "https://pubapi.registry.google/rdap/domain/get.dev"
+							}
+						],
+						"title": "RDDS Inaccuracy Complaint Form"
+					}
+				]
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://rdap.org/domain/denic.de",
+			"header": {
+				"User-Agent": "RDAP"
+			}
+		},
+		"response": {
+			"statusCode": 404,
+			"header": {
+				"Content-Type": "application/rdap+json"
+			},
+			"body": {
+				"rdapConformance": [
+					"rdap_level_0"
+				],
+				"lang": "en",
+				"errorCode": 404,
+				"title": "No RDAP service is available for this resource"
+			}
 		}
 	}
 ]
