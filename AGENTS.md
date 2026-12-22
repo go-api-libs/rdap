@@ -164,6 +164,10 @@ the API's own error, which the client returns as it would the API's.
   above. A fragment that repeats the generated text costs every reader twice
   and drifts from it the first time the template changes. Say so rather than
   leaving one in place.
+- Asked to review this repository, or the next repository the portfolio
+  holds, do as
+  [devtool's guide](https://github.com/MarkRosemaker/devtool/blob/main/docs/review.md)
+  says.
 
 ## Code
 
@@ -205,3 +209,9 @@ one thing that matters most now.
 
 It is a nudge, not an analysis. Do not rethink it each time: the same
 suggestion again is fine, and wanted, until the owner answers it.
+
+## Particular to this repository
+
+Open one when the work touches it.
+
+- [recording](AGENTS/recording.md)

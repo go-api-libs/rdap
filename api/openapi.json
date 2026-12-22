@@ -2,11 +2,491 @@
   "openapi": "3.1.0",
   "info": {
     "title": "RDAP",
-    "description": "Looks a domain up in its registry over RDAP, through rdap.org: when it expires, who it is registered with, and its nameservers.",
+    "description": "Looks a domain up in its registry over RDAP, the Registration Data Access Protocol: when it expires, who it is registered with, and its nameservers. The server is rdap.org, which knows each registry's own server and redirects a lookup there, so one address serves every ending that has an RDAP service.",
     "version": "0.0.1"
   },
+  "servers": [
+    {
+      "url": "https://rdap.org",
+      "description": "The redirector, which sends a lookup on to the domain's registry"
+    }
+  ],
+  "paths": {
+    "/domain/{name}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/name"
+        }
+      ],
+      "get": {
+        "summary": "Look a domain up in its registry",
+        "description": "Answers 404 for a domain nobody holds, with no body from some registries, and for an ending no RDAP service is known for, such as `.de`.",
+        "operationId": "getDomain",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/GetDomainOk"
+          },
+          "404": {
+            "$ref": "#/components/responses/GetDomainNotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/GetDomainTooManyRequests"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "DSData": {
+        "description": "A delegation signer record.",
+        "type": "object",
+        "properties": {
+          "algorithm": {
+            "type": "integer",
+            "example": 13
+          },
+          "digest": {
+            "description": "The digest in hexadecimal.",
+            "type": "string",
+            "example": "C988EC423E3880EB8DD8A46FE06CA230EE23F35B578D64E78B29C3E1C83D245A"
+          },
+          "digestType": {
+            "type": "integer",
+            "example": 2
+          },
+          "keyTag": {
+            "type": "integer",
+            "example": 2371
+          }
+        }
+      },
+      "DSDataList": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/DSData"
+        }
+      },
+      "Domain": {
+        "description": "A domain as its registry has it.",
+        "type": "object",
+        "properties": {
+          "entities": {
+            "$ref": "#/components/schemas/Entities"
+          },
+          "events": {
+            "$ref": "#/components/schemas/Events"
+          },
+          "handle": {
+            "description": "The registry's own name for the domain.",
+            "type": "string",
+            "example": "2336799_DOMAIN_COM-VRSN"
+          },
+          "ldhName": {
+            "description": "The domain in letters, digits and hyphens. Verisign writes it in capitals.",
+            "type": "string",
+            "example": "EXAMPLE.COM"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "nameservers": {
+            "$ref": "#/components/schemas/Nameservers"
+          },
+          "notices": {
+            "$ref": "#/components/schemas/Notices"
+          },
+          "objectClassName": {
+            "description": "Always `domain`.",
+            "type": "string",
+            "example": "domain"
+          },
+          "rdapConformance": {
+            "type": "array",
+            "items": {
+              "description": "A specification the answer follows.",
+              "type": "string",
+              "example": "rdap_level_0"
+            }
+          },
+          "secureDNS": {
+            "$ref": "#/components/schemas/SecureDNS"
+          },
+          "status": {
+            "type": "array",
+            "items": {
+              "description": "A state the domain is in, such as `client transfer prohibited`.",
+              "type": "string",
+              "example": "client delete prohibited"
+            }
+          }
+        }
+      },
+      "Entities": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Entity"
+        }
+      },
+      "Entity": {
+        "description": "Someone with a part in the domain: its registrar, and under it the registrar's contact for abuse.",
+        "type": "object",
+        "properties": {
+          "entities": {
+            "$ref": "#/components/schemas/Entities"
+          },
+          "handle": {
+            "description": "The registry's own name for the entity. A registrar's is its IANA ID.",
+            "type": "string",
+            "example": "376"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "objectClassName": {
+            "description": "Always `entity`.",
+            "type": "string",
+            "example": "entity"
+          },
+          "publicIds": {
+            "$ref": "#/components/schemas/PublicIDs"
+          },
+          "remarks": {
+            "$ref": "#/components/schemas/Notices"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "description": "A part the entity has, such as `registrar` or `abuse`.",
+              "type": "string",
+              "example": "registrar"
+            }
+          },
+          "status": {
+            "type": "array",
+            "items": {
+              "description": "A state the entity is in.",
+              "type": "string",
+              "example": "active"
+            }
+          },
+          "vcardArray": {
+            "$ref": "#/components/schemas/VCard"
+          }
+        }
+      },
+      "Error": {
+        "description": "Why a lookup was refused.",
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "description": "The HTTP status.",
+            "type": "integer",
+            "example": 404
+          },
+          "lang": {
+            "description": "The language the reason is written in.",
+            "type": "string",
+            "example": "en"
+          },
+          "rdapConformance": {
+            "type": "array",
+            "items": {
+              "description": "A specification the answer follows.",
+              "type": "string",
+              "example": "rdap_level_0"
+            }
+          },
+          "title": {
+            "description": "The reason in a sentence.",
+            "type": "string",
+            "example": "No RDAP service is available for this resource"
+          }
+        }
+      },
+      "Event": {
+        "description": "Something that happened to the domain, or will.",
+        "type": "object",
+        "properties": {
+          "eventAction": {
+            "description": "What happened: `registration`, `expiration`, `last changed` or `last update of RDAP database`, among others.",
+            "type": "string",
+            "example": "registration"
+          },
+          "eventActor": {
+            "description": "Who did it, where the registry says.",
+            "type": "string",
+            "example": "CharlestonRoad"
+          },
+          "eventDate": {
+            "description": "When.",
+            "type": "string",
+            "format": "date-time",
+            "example": "1995-08-14T04:00:00Z"
+          }
+        }
+      },
+      "Events": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Event"
+        }
+      },
+      "GetDomainTooManyRequests": {
+        "description": "What rdap.org says to an address that asks too often, such as `error code: 1015`.",
+        "type": "string"
+      },
+      "Link": {
+        "description": "A link to more about what holds it.",
+        "type": "object",
+        "properties": {
+          "href": {
+            "description": "The address linked to.",
+            "type": "string",
+            "example": "https://rdap.verisign.com/com/v1/domain/example.com"
+          },
+          "rel": {
+            "description": "What the link is to: `self`, `related`, `about` or `terms-of-service`, among others.",
+            "type": "string",
+            "example": "self"
+          },
+          "type": {
+            "description": "The media type found there.",
+            "type": "string",
+            "example": "application/rdap+json"
+          },
+          "value": {
+            "description": "The address the link was found at.",
+            "type": "string",
+            "example": "https://rdap.verisign.com/com/v1/domain/example.com"
+          }
+        }
+      },
+      "Links": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Link"
+        }
+      },
+      "Nameserver": {
+        "description": "A nameserver the domain is delegated to.",
+        "type": "object",
+        "properties": {
+          "handle": {
+            "description": "The registry's own name for the nameserver.",
+            "type": "string",
+            "example": "77C811_GOOGLE-GOOGLE"
+          },
+          "ldhName": {
+            "description": "The nameserver's name.",
+            "type": "string",
+            "example": "ELLIOTT.NS.CLOUDFLARE.COM"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "objectClassName": {
+            "description": "Always `nameserver`.",
+            "type": "string",
+            "example": "nameserver"
+          },
+          "remarks": {
+            "$ref": "#/components/schemas/Notices"
+          }
+        }
+      },
+      "Nameservers": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Nameserver"
+        }
+      },
+      "Notice": {
+        "description": "A notice about the answer, or a remark about one object in it.",
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "array",
+            "items": {
+              "description": "A paragraph of the notice.",
+              "type": "string",
+              "example": "Service subject to Terms of Use."
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "title": {
+            "description": "The notice's heading.",
+            "type": "string",
+            "example": "Terms of Service"
+          },
+          "type": {
+            "description": "What kind of notice it is, where the registry says.",
+            "type": "string",
+            "example": "object truncated due to unexplainable reasons"
+          }
+        }
+      },
+      "Notices": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Notice"
+        }
+      },
+      "PublicID": {
+        "description": "A number an entity is known by elsewhere.",
+        "type": "object",
+        "properties": {
+          "identifier": {
+            "description": "The number.",
+            "type": "string",
+            "example": "376"
+          },
+          "type": {
+            "description": "What the number is, such as `IANA Registrar ID`.",
+            "type": "string",
+            "example": "IANA Registrar ID"
+          }
+        }
+      },
+      "PublicIDs": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/PublicID"
+        }
+      },
+      "SecureDNS": {
+        "description": "How the domain is signed.",
+        "type": "object",
+        "properties": {
+          "delegationSigned": {
+            "description": "Whether the registry holds a signature for the domain.",
+            "type": "boolean"
+          },
+          "dsData": {
+            "$ref": "#/components/schemas/DSDataList"
+          },
+          "zoneSigned": {
+            "description": "Whether the registry's own zone is signed.",
+            "type": "boolean"
+          }
+        }
+      },
+      "VCard": {
+        "description": "An entity's card as jCard (RFC 7095): the word `vcard`, then its properties. The entity's name is the property `fn`.",
+        "type": "array",
+        "prefixItems": [
+          {
+            "description": "Always `vcard`.",
+            "type": "string",
+            "example": "vcard"
+          },
+          {
+            "$ref": "#/components/schemas/VCardPropertyList"
+          }
+        ]
+      },
+      "VCardParameters": {
+        "description": "What qualifies a property, such as that a telephone is for voice.",
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/VCardText"
+          }
+        }
+      },
+      "VCardProperty": {
+        "description": "One property of a card: its name, its parameters, the type of its value, and the value.",
+        "type": "array",
+        "prefixItems": [
+          {
+            "description": "The property's name, such as `fn`, `tel` or `email`.",
+            "type": "string",
+            "example": "version"
+          },
+          {
+            "$ref": "#/components/schemas/VCardParameters"
+          },
+          {
+            "description": "The type of the value, such as `text` or `uri`.",
+            "type": "string",
+            "example": "text"
+          },
+          {
+            "$ref": "#/components/schemas/VCardText"
+          }
+        ]
+      },
+      "VCardPropertyList": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/VCardProperty"
+        }
+      },
+      "VCardText": {
+        "description": "One string or a list of them. A parameter such as `type` is a string from Verisign and a list from Google's registry; a property's value is a list for a structured property such as `adr` (RFC 7095, section 3.3.1.3).",
+        "oneOf": [
+          {
+            "type": "string",
+            "example": "4.0"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "voice"
+            }
+          }
+        ]
+      }
+    },
+    "responses": {
+      "GetDomainNotFound": {
+        "description": "Nobody holds the domain, or its ending has no RDAP service.",
+        "content": {
+          "application/rdap+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "GetDomainOk": {
+        "description": "The domain as its registry has it.",
+        "content": {
+          "application/rdap+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Domain"
+            }
+          }
+        }
+      },
+      "GetDomainTooManyRequests": {
+        "description": "rdap.org was asked too often from one address. It says no more than `error code: 1015`, as plain text, and not when to ask again.",
+        "content": {
+          "text/plain": {
+            "schema": {
+              "$ref": "#/components/schemas/GetDomainTooManyRequests"
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "name": {
+        "name": "name",
+        "in": "path",
+        "description": "The domain, such as `example.com`.",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    }
+  },
   "externalDocs": {
-    "description": "API documentation",
-    "url": "https://about.rdap.org/"
+    "description": "RFC 9083, JSON Responses for RDAP",
+    "url": "https://www.rfc-editor.org/rfc/rfc9083"
   }
 }
