@@ -12,10 +12,9 @@
 		"rdap",
 		"rdap-api"
 	],
-	"coverage": 0,
-	"devtoolVersion": "v0.0.0-20261222225759-88e70ff79184",
+	"coverage": 79.9,
+	"devtoolVersion": "v0.0.0-20261223135825-5705214b2822",
 	"kind": "apilib",
-	"private": true,
 	"tools": {
 		"golangci-lint": "v2.16.0",
 		"govulncheck": "v1.11.0",
