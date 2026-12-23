@@ -218,4 +218,4 @@ suggestion again is fine, and wanted, until the owner answers it.
 
 Open one when the work touches it.
 
-- [recording](AGENTS/recording.md)
+- [specification](AGENTS/specification.md)
