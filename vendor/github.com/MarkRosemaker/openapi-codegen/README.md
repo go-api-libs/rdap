@@ -101,6 +101,9 @@ rest of the family before generating anything:
   `{operationId, status, title, message}`, the message being the server's reason (a
   problem's `detail`). Unless a listener cancels it, the page shows it, until dismissed, with
   [webapp](https://github.com/MarkRosemaker/webapp)'s `Webapp.toast`, where it has that.
+  A call that gets no answer within 4 seconds fails as a timeout; an operation
+  known to take longer says how long to wait with `x-timeout`, a Go duration
+  such as `"30s"`.
 
 Identifiers, parameters' included, are sanitized into valid, idiomatic Go: leading digits are spelled out,
 punctuation only separates words (`S-3` → `S3`, `$ref` → `Ref`, `query[email]` → `QueryEmail`), as a dot between
