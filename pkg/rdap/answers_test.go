@@ -80,15 +80,15 @@ func TestVCard(t *testing.T) {
 		t.Errorf("Name() = %q", got)
 	}
 
-	if got := c.Item1[1].Item1.Type; got.String != "voice" || got.String2 != nil {
+	if got := c.Item1[1].Item1.Type; got.String != "voice" || got.Strings != nil {
 		t.Errorf("a string type = %+v", got)
 	}
 
-	if got := c.Item1[2].Item1.Type; got.String != "" || !slices.Equal(got.String2, []string{"voice", "work"}) {
+	if got := c.Item1[2].Item1.Type; got.String != "" || !slices.Equal(got.Strings, []string{"voice", "work"}) {
 		t.Errorf("a list type = %+v", got)
 	}
 
-	if got := c.Item1[3].Item3.String2; len(got) != 7 || got[2] != "1 Main St" {
+	if got := c.Item1[3].Item3.Strings; len(got) != 7 || got[2] != "1 Main St" {
 		t.Errorf("an address = %q", got)
 	}
 
