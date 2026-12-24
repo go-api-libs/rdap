@@ -18,9 +18,9 @@ func TestUnions_RoundTrip(t *testing.T) {
 		apitest.RoundTrip(t, VCardText{String: v}, func(u VCardText) bool { return u.String != "" }, jsonOpts)
 	})
 
-	t.Run("VCardText/String2", func(t *testing.T) {
+	t.Run("VCardText/Strings", func(t *testing.T) {
 		v := []string{"sample"}
-		apitest.RoundTrip(t, VCardText{String2: v}, func(u VCardText) bool { return u.String2 != nil }, jsonOpts)
+		apitest.RoundTrip(t, VCardText{Strings: v}, func(u VCardText) bool { return u.Strings != nil }, jsonOpts)
 	})
 }
 

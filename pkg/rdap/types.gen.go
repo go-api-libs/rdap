@@ -307,7 +307,7 @@ type VCardPropertyList []VCardProperty
 // VCardText is an untagged oneOf union: exactly one field is set after unmarshaling.
 type VCardText struct {
 	String  string
-	String2 []string
+	Strings []string
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
@@ -342,7 +342,7 @@ func (v *VCardText) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 	if strict || matched == 0 {
 		var vv []string
 		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.String2 = vv
+			v.Strings = vv
 			matched++
 		}
 	}
@@ -360,8 +360,8 @@ func (v *VCardText) MarshalJSONTo(enc *jsontext.Encoder) error {
 	switch {
 	case v.String != "":
 		return json.MarshalEncode(enc, v.String, jsonOptsTo(enc))
-	case v.String2 != nil:
-		return json.MarshalEncode(enc, v.String2, jsonOptsTo(enc))
+	case v.Strings != nil:
+		return json.MarshalEncode(enc, v.Strings, jsonOptsTo(enc))
 	}
 
 	return enc.WriteToken(jsontext.Null)
