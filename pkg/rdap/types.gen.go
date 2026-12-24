@@ -27,11 +27,11 @@ var jsonOptsLenient = json.JoinOptions(jsonOpts, json.RejectUnknownMembers(false
 
 // A delegation signer record.
 type DSData struct {
-	Algorithm *int `json:"algorithm,omitzero"`
+	Algorithm int `json:"algorithm,omitzero"`
 	// The digest in hexadecimal.
 	Digest     string `json:"digest,omitzero"`
-	DigestType *int   `json:"digestType,omitzero"`
-	KeyTag     *int   `json:"keyTag,omitzero"`
+	DigestType int    `json:"digestType,omitzero"`
+	KeyTag     int    `json:"keyTag,omitzero"`
 }
 
 // DSDataList defines a model
@@ -52,8 +52,8 @@ type Domain struct {
 	ObjectClassName string   `json:"objectClassName,omitzero"`
 	RdapConformance []string `json:"rdapConformance,omitzero"`
 	// How the domain is signed.
-	SecureDNS *SecureDNS `json:"secureDNS,omitzero"`
-	Status    []string   `json:"status,omitzero"`
+	SecureDNS SecureDNS `json:"secureDNS,omitzero"`
+	Status    []string  `json:"status,omitzero"`
 }
 
 // Entities defines a model
@@ -78,7 +78,7 @@ type Entity struct {
 // Why a lookup was refused.
 type Error struct {
 	// The HTTP status.
-	ErrorCode *int `json:"errorCode,omitzero"`
+	ErrorCode int `json:"errorCode,omitzero"`
 	// The language the reason is written in.
 	Lang            string   `json:"lang,omitzero"`
 	RdapConformance []string `json:"rdapConformance,omitzero"`
@@ -159,10 +159,10 @@ type PublicIDs []PublicID
 // How the domain is signed.
 type SecureDNS struct {
 	// Whether the registry holds a signature for the domain.
-	DelegationSigned *bool      `json:"delegationSigned,omitzero"`
+	DelegationSigned bool       `json:"delegationSigned,omitzero"`
 	DsData           DSDataList `json:"dsData,omitzero"`
 	// Whether the registry's own zone is signed.
-	ZoneSigned *bool `json:"zoneSigned,omitzero"`
+	ZoneSigned bool `json:"zoneSigned,omitzero"`
 }
 
 // An entity's card as jCard (RFC 7095): the word `vcard`, then its properties. The entity's name is the property `fn`.
