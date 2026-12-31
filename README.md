@@ -3,6 +3,10 @@
 
 [![OpenAPI](https://img.shields.io/badge/OpenAPI-3.1.0-blue)](./api/openapi.json) [![Go Reference](https://pkg.go.dev/badge/github.com/go-api-libs/rdap.svg)](https://pkg.go.dev/github.com/go-api-libs/rdap) ![Code Coverage](https://img.shields.io/badge/coverage-90%25-brightgreen) [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
+<h3 align="center">When a domain expires and who registered it, in Go</h3>
+
+A Go client that looks up a domain name: when it expires, which company it is registered with, and its nameservers. It asks the registry of the domain itself, over RDAP, the successor of WHOIS, and needs no key.
+
 ## Usage
 
 ```sh

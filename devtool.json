@@ -1,5 +1,5 @@
 {
-	"description": "Go library for the RDAP. Looks a domain up in its registry over RDAP, through rdap.org: when it expires, who it is registered with, and its nameservers.",
+	"description": "Go library that looks up a domain name over RDAP, the successor of WHOIS: when it expires, who it is registered with, and its nameservers.",
 	"topics": [
 		"api",
 		"api-client",
@@ -15,6 +15,7 @@
 	"coverage": 90.6,
 	"devtoolVersion": "v0.0.0-20261229190914-d86fc817d2cb",
 	"kind": "apilib",
+	"reviewed": "2026-12-31T12:50:30Z",
 	"tools": {
 		"golangci-lint": "v2.16.0",
 		"govulncheck": "v1.11.0",
