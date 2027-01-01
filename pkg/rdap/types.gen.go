@@ -187,7 +187,7 @@ func (a *VCard) Items(yield func(int, any) bool) {
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom].
 func (a *VCard) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	if k := dec.PeekKind(); k != jsontext.KindBeginArray {
+	if k := dec.PeekKind(); k != jsontext.KindBeginArray && k != jsontext.KindInvalid { // ReadToken says what is invalid
 		return &json.SemanticError{JSONKind: k}
 	}
 
@@ -260,7 +260,7 @@ func (a *VCardProperty) Items(yield func(int, any) bool) {
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom].
 func (a *VCardProperty) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	if k := dec.PeekKind(); k != jsontext.KindBeginArray {
+	if k := dec.PeekKind(); k != jsontext.KindBeginArray && k != jsontext.KindInvalid { // ReadToken says what is invalid
 		return &json.SemanticError{JSONKind: k}
 	}
 
