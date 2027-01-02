@@ -258,6 +258,8 @@ func TestClient_Interactions(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	c.strict = true // a recording may hold nothing the specification does not know
+
 	if out, err := c.GetDomain(ctx, "example.com"); err != nil {
 		t.Fatalf("GetDomain: %v", err)
 	} else {

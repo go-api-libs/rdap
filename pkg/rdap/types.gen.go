@@ -25,6 +25,10 @@ var jsonOpts = json.JoinOptions(
 // decoding failed.
 var jsonOptsLenient = json.JoinOptions(jsonOpts, json.RejectUnknownMembers(false))
 
+// jsonOptsIgnoring is jsonOpts ignoring the members the specification does not know, and forgiving nothing else, as a
+// client not in debug mode decodes.
+var jsonOptsIgnoring = json.JoinOptions(jsonOpts, union.IgnoreUnknown())
+
 // JSONOptions are the options this package reads and writes its types with, in the forms the API uses, such as a URL
 // as a string. Pass them to json.Marshal and json.Unmarshal to read or write one of its types outside the client and
 // the server, as in a test.
@@ -324,8 +328,8 @@ func (v *VCardText) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -334,21 +338,33 @@ func (v *VCardText) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv string
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.String = vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, nil, nil) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv []string
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.Strings = vv
-			matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			var vv string
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.String = vv
+				matched++
+			}
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			var vv []string
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.Strings = vv
+				matched++
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -372,13 +388,16 @@ func (v *VCardText) MarshalJSONTo(enc *jsontext.Encoder) error {
 	return enc.WriteToken(jsontext.Null)
 }
 
-// jsonOptsOf is jsonOpts, or jsonOptsLenient where dec accepts members the specification does not know.
+// jsonOptsOf is jsonOpts, or jsonOptsIgnoring or jsonOptsLenient where dec accepts members the specification does not know.
 func jsonOptsOf(dec *jsontext.Decoder) json.Options {
-	if union.Strict(dec) {
+	switch {
+	case union.Strict(dec):
 		return jsonOpts
+	case union.Exact(dec):
+		return jsonOptsIgnoring
+	default:
+		return jsonOptsLenient
 	}
-
-	return jsonOptsLenient
 }
 
 // jsonOptsTo is jsonOpts with the options enc was given beside them, such as the marshalers that leave out what a
