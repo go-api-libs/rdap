@@ -12,8 +12,8 @@
 		"rdap",
 		"rdap-api"
 	],
-	"coverage": 90.7,
-	"devtoolVersion": "v0.0.0-20270101184442-87e3756777cd",
+	"coverage": 89.4,
+	"devtoolVersion": "v0.0.0-20270102114313-6556e4ca7b41",
 	"kind": "apilib",
 	"reviewed": "2026-12-31T12:50:30Z",
 	"tools": {
